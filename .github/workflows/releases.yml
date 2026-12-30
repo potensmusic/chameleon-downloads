@@ -1,0 +1,20 @@
+name: releases
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  releases:
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - run: |
+          gh release download incoming -R potensmusic/chameleon-downloads -p Chameleon-1.0.0-Windows.zip
+          echo "fbc4411dc42f24020cc1e6761766c8c7185954f6c9095010d027d160e8f79a6a  Chameleon-1.0.0-Windows.zip" | sha256sum -c
+          gh release create v1.0.0 Chameleon-1.0.0-Windows.zip -R potensmusic/chameleon-downloads --title "Chameleon 1.0.0" --notes "Windows installer. All versions: https://potens.ee/chameleon/downloads/" --latest=false
+          gh release download incoming -R potensmusic/chameleon-downloads -p Chameleon-1.2.0-Windows.zip
+          echo "c2ccb94e67fce365ab69b31e42f6f11e0056b796f807c6125abd0143b5381f65  Chameleon-1.2.0-Windows.zip" | sha256sum -c
+          gh release create v1.2.0 Chameleon-1.2.0-Windows.zip -R potensmusic/chameleon-downloads --title "Chameleon 1.2.0" --notes "Windows installer. All versions: https://potens.ee/chameleon/downloads/" --latest=false
+          gh release download incoming -R potensmusic/chameleon-downloads -p Chameleon-1.3.0-Windows.exe
+          echo "e62ba3401c1f89c6085113173591fc28725a97edf271990acc01969c3273c1fc  Chameleon-1.3.0-Windows.exe" | sha256sum -c
+          gh release create v1.3.0 Chameleon-1.3.0-Windows.exe -R potensmusic/chameleon-downloads --title "Chameleon 1.3.0" --notes "Windows installer. All versions: https://potens.ee/chameleon/downloads/" --latest=true
